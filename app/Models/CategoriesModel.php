@@ -8,6 +8,11 @@ use Illuminate\Support\Facades\DB;
 
 class CategoriesModel extends Model
 {
+<<<<<<< HEAD
+=======
+    protected $table = 'categories';
+
+>>>>>>> 4bf729b (Drugi commit)
     public function get(){
         return DB::table("categories")->orderBy("name","asc")->get();
     }

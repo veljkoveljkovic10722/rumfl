@@ -40,9 +40,19 @@
                                     <button class="btn btn-sm btn-outline-primary me-1" title="Izmeni">
                                         <i class="bi bi-pencil"></i>
                                     </button>
+<<<<<<< HEAD
                                     <button class="btn btn-sm btn-outline-danger" title="Obrisi">
                                         <i class="bi bi-trash"></i>
                                     </button>
+=======
+                                    <form class="d-inline" method="POST" action="{{route('categories.destroy', ["category"=>$category->id])}}">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-sm btn-outline-danger" title="Obrisi">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+>>>>>>> 4bf729b (Drugi commit)
                                 </td>
                             </tr>
                         @endforeach
@@ -78,7 +88,12 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+<<<<<<< HEAD
                     <form>
+=======
+                    <form method="POST" action="{{ route('categories.store') }}">
+                        @csrf
+>>>>>>> 4bf729b (Drugi commit)
                         <div class="mb-3">
                             <label for="imeBrenda" class="form-label">Ime brenda</label>
                             <input type="text" class="form-control" id="imeBrenda" placeholder="Unesite ime brenda">

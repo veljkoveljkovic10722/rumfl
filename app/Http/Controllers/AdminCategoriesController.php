@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+<<<<<<< HEAD
+=======
+use App\Http\Requests\CategoryStoreReqsuest;
+>>>>>>> 4bf729b (Drugi commit)
 use App\Models\CategoriesModel;
 use Illuminate\Http\Request;
 
@@ -32,6 +36,7 @@ class AdminCategoriesController extends Controller
         //
     }
 
+<<<<<<< HEAD
     /**
      * Store a newly created resource in storage.
      *
@@ -41,6 +46,23 @@ class AdminCategoriesController extends Controller
     public function store(Request $request)
     {
         //
+=======
+    public function store(CategoryStoreReqsuest $request)
+    {
+        //dodaj posle za error
+
+        try {
+            $name = $request->get("category");
+            $category = new $this->categoryModel();
+            $category->name = $name;
+            $category->save();
+            return redirect()->route('admin.categories.index');
+        }
+        catch (\Exception $e) {
+            \Log::error($e->getMessage());
+            return redirect()->route("error")->withErrors([$e->getMessage()]);
+        }
+>>>>>>> 4bf729b (Drugi commit)
     }
 
     /**
@@ -77,6 +99,7 @@ class AdminCategoriesController extends Controller
         //
     }
 
+<<<<<<< HEAD
     /**
      * Remove the specified resource from storage.
      *
@@ -86,5 +109,19 @@ class AdminCategoriesController extends Controller
     public function destroy($id)
     {
         //
+=======
+
+    public function destroy($id)
+    {
+        try{
+            \DB::table("products")->where("category_id",$id)->update(["category_id"=>null]);
+            $this->categoryModel->destroy($id);
+            return redirect()->route('categories.index');
+        }
+        catch (\Exception $exception){
+            \Log::error($exception->getMessage());
+            return redirect()->route("error")->withErrors([$exception->getMessage()]);
+        }
+>>>>>>> 4bf729b (Drugi commit)
     }
 }
